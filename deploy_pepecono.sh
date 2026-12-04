@@ -8,7 +8,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 HOST="${ENCARTA_HOST:-pepecono}"
-DIR="${ENCARTA_DIR:-contenedores/repeat-one/services/encarta}"
+DIR="${ENCARTA_DIR:-contenedores/tumtumpa/services/encarta}"
 REPO="${DIR%/services/encarta}"
 
 [ -f encarta.db ] || { echo "Falta encarta.db: ejecuta ./main.sh build"; exit 1; }

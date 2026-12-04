@@ -17,7 +17,7 @@ case "${1:-all}" in
     static)
         # Los vídeos rotos que se encontraron reproduciendo en local y en pepecono (cache.db de cada uno).
         PEPE_CACHE="$(mktemp --suffix=.db)"; trap 'rm -f "$PEPE_CACHE"' EXIT
-        scp -q pepecono:contenedores/repeat-one/services/encarta/data/cache.db "$PEPE_CACHE" 2>/dev/null || echo "(sin la caché de pepecono)"
+        scp -q pepecono:contenedores/tumtumpa/services/encarta/data/cache.db "$PEPE_CACHE" 2>/dev/null || echo "(sin la caché de pepecono)"
         python3 -I build_static.py --min "${MIN:-10}" --cache cache.db --cache "$PEPE_CACHE" ;;
     all)    python3 -I build.py && python3 -I serve.py --port "$PORT" ;;
     *)      echo "Uso: $0 [build|serve|deploy|static]"; exit 1 ;;

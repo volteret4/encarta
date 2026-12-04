@@ -110,7 +110,7 @@ Verificar en un navegador sin interfaz:
 ## Despliegues
 
 **En vivo, pepecono** (`ssh pepecono`, 192.168.1.133): servicio `encarta` del proyecto docker compose
-tumtumpa (`~/contenedores/repeat-one`, perfil `encarta`, puerto **8777**; el 8765 es de bandcamp allí).
+tumtumpa (`~/contenedores/tumtumpa`, perfil `encarta`, puerto **8777**; el 8765 es de bandcamp allí).
 Como `techno_consejero`, no es submódulo: `services/encarta/` es copia de este directorio y
 `deploy_pepecono.sh` sube con rsync el código y `encarta.db` (se construye aquí, donde están las fuentes)
 y reconstruye el contenedor; `--db` sube solo la base, que el servidor recoge en caliente.
