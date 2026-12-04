@@ -36,6 +36,6 @@ docker build -t encarta .
 docker run -d --name encarta --restart unless-stopped --user "$(id -u):$(id -g)" -v "$PWD/data:/data" -p 8777:8765 encarta
 ```
 
-## Instalación desde REPEAT-ONE
+## Instalación desde tumtumpa
 
-Este módulo forma parte de [REPEAT-ONE](https://volteret4.github.io/repeat-one-web/), que permite elegir qué módulos instalar: [ver la instalación](https://github.com/volteret4/repeat-one-web#instalación). Allí se llama `encarta`.
+Este módulo forma parte de [tumtumpa](https://volteret4.github.io/tumtumpa-web/), que permite elegir qué módulos instalar: [ver la instalación](https://github.com/volteret4/tumtumpa-web#instalación). Allí se llama `encarta`.

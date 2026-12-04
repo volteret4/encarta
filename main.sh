@@ -3,7 +3,7 @@
 #   ./main.sh           construir y servir en http://127.0.0.1:8765/
 #   ./main.sh build     solo construir
 #   ./main.sh serve     solo servir (usa la encarta.db existente)
-#   ./main.sh deploy    construir y subir a pepecono (REPEAT_ONE, http://192.168.1.133:8777/)
+#   ./main.sh deploy    construir y subir a pepecono (tumtumpa, http://192.168.1.133:8777/)
 #   ./main.sh static    generar la versión reducida para GitHub Pages en site/ (MIN=10)
 # Puerto: PORT=9000 ./main.sh
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sube Encarta a pepecono (proyecto REPEAT_ONE, perfil `encarta`, puerto 8777).
+# Sube Encarta a pepecono (proyecto tumtumpa, perfil `encarta`, puerto 8777).
 #   ./deploy_pepecono.sh          sube código y encarta.db y reconstruye el contenedor
 #   ./deploy_pepecono.sh --db     solo sube encarta.db (el servidor la recoge en caliente)
 # La base se construye aquí con ./main.sh build: las fuentes viven en el portátil.

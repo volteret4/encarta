@@ -62,7 +62,7 @@ Los comandos están en `encarta/atuin/*.sh`. Si se cambian: `./atuin/instalar.sh
 ## Encarta — `~/gits/pollo/encarta`
 
 - `atuin scripts run encarta`: reconstruye `encarta.db` (~20 s) y la sube a pepecono
-  (http://192.168.1.133:8777/, servicio `encarta` de REPEAT_ONE). Las fotos y vídeos ya encontrados se conservan.
+  (http://192.168.1.133:8777/, servicio `encarta` de tumtumpa). Las fotos y vídeos ya encontrados se conservan.
 - En local: `./main.sh` (http://127.0.0.1:8765/).
 - GitHub Pages: `atuin scripts run encarta_gh` (pide el repo, p. ej. `git@github.com:volteret4/encarta.git`).
 - Los números de las fichas son estables: los enlaces guardados siguen valiendo después de añadir datos.

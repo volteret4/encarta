@@ -110,13 +110,13 @@ Verificar en un navegador sin interfaz:
 ## Despliegues
 
 **En vivo, pepecono** (`ssh pepecono`, 192.168.1.133): servicio `encarta` del proyecto docker compose
-REPEAT_ONE (`~/contenedores/repeat-one`, perfil `encarta`, puerto **8777**; el 8765 es de bandcamp allí).
+tumtumpa (`~/contenedores/repeat-one`, perfil `encarta`, puerto **8777**; el 8765 es de bandcamp allí).
 Como `techno_consejero`, no es submódulo: `services/encarta/` es copia de este directorio y
 `deploy_pepecono.sh` sube con rsync el código y `encarta.db` (se construye aquí, donde están las fuentes)
 y reconstruye el contenedor; `--db` sube solo la base, que el servidor recoge en caliente.
 `services/encarta/data/` es el bind mount con `encarta.db` y `cache.db` (la caché de allí, distinta de la local).
 Está registrado en `docker-compose.yml`, `scripts/up.sh`, `scripts/profile_ports.sh`, `index/app.py` y
-`README.md` de REPEAT_ONE. No tiene `.subdomain.conf` de SWAG: solo es accesible en la red local
+`README.md` de tumtumpa. No tiene `.subdomain.conf` de SWAG: solo es accesible en la red local
 (publicarlo fuera sería `scripts/gen_proxy_confs.sh encarta` allí).
 
 **GitHub Pages, versión reducida**: `build_static.py` escribe en `site/` las fichas con `weight >= 10`
