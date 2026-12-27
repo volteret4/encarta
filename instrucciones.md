@@ -46,7 +46,7 @@ Los comandos están en `encarta/atuin/*.sh`. Si se cambian: `./atuin/instalar.sh
 ## Colecciones must hear — `~/gits/pollo/rym_lastfm`
 
 - **Serie de MusicBrainz**: `atuin scripts run must_hear_nueva`.
-- **Otras fuentes**, con `~/Scripts/python_venv/bin/python html_must_hear.py`:
+- **Otras fuentes**, con `~/.local/share/venvs/rym_lastfm/bin/python html_must_hear.py`:
   `--aoty-decade 2020s`, `--sputnik-years 2025`, `--scaruffi-decades --decade 10`,
   `--rym-list <url>`, `--rym-chart <url>` (añadir `--force-scrape` para rehacer una que ya existe).
 - **Singles**: `atuin scripts run must_hear_singles` (solo descarga las listas que faltan o están viejas).
