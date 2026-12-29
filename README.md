@@ -2,6 +2,8 @@
 
 Una enciclopedia musical de consulta: buscas un artista, disco, canción, sello, género o año y reúne en una ficha notas, listas, charts y pasajes de libros.
 
+**[Instalación](#instalación-individual)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/encarta/)
+
 ## Para qué sirve
 
 Para preparar un programa o un artículo, o por curiosidad: todo lo que sabemos de algo, en un solo sitio y cruzado entre fuentes.
@@ -35,6 +37,12 @@ docker build -t encarta .
 ```bash
 docker run -d --name encarta --restart unless-stopped --user "$(id -u):$(id -g)" -v "$PWD/data:/data" -p 8777:8765 encarta
 ```
+
+## Uso
+
+**Versión pública de prueba:** <https://volteret4.github.io/encarta/>.
+
+Escribe en el buscador un artista, un disco, una canción, un sello, un género o un año. La ficha reúne todo lo que hay sobre él, con enlaces a las fichas relacionadas.
 
 ## Instalación desde tumtumpa
 
