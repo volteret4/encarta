@@ -10,7 +10,7 @@ serve.py — sirve la web (web/) y la API JSON sobre encarta.db.
   GET /api/sample?type=…&n=…                                    varias entradas al azar (portada)
   GET /api/browse?type=…&q=…&page=…                            listado completo de un tipo (páginas «ver todo»)
   GET /api/stats                                                cifras de portada
-  GET /api/img/<id>                                             foto o portada (Deezer si falta; cacheada)
+  GET /api/img/<id>                                             foto o portada (bases propias y, si falta, Deezer; cacheada)
   GET /api/yt?q=…[&bad=id]                                      vídeo de YouTube para una búsqueda (yt-dlp; cacheado);
                                                                 bad: id que no se reproduce, se descarta
 
@@ -35,6 +35,8 @@ DB = os.environ.get('ENCARTA_DB', os.path.join(HERE, 'encarta.db'))
 WEB = os.path.join(HERE, 'web')
 # Caché escribible de lo que se consulta fuera (Deezer, YouTube): sobrevive a las reconstrucciones.
 CACHE = os.environ.get('ENCARTA_CACHE', os.path.join(HERE, 'cache.db'))
+# Bases de datos propias (~/gits/pollo/mb_proxy): se miran antes que Deezer
+MB_PROXY = os.environ.get('MB_PROXY_URL', 'http://192.168.1.133:8800').rstrip('/')
 RETRY = 30 * 86400  # se vuelve a buscar lo no encontrado al cabo de un mes
 
 WORK_TYPES = ('album', 'song', 'work')
@@ -644,8 +646,31 @@ def best(items, want, field):
     return items[0] if items else None
 
 
+def own_img(e):
+    """Foto o portada que ya tenga otra base propia (mb_proxy, /local/...); None si no hay o no contesta."""
+    if e['type'] == 'artist':
+        rutas = [('artista', {'artist': e['name']}, 'foto')]
+    elif e['type'] in WORK_TYPES:
+        q = {'artist': e['artist'] or '', 'title': e['name']}
+        rutas = [(que, q, 'portada') for que in (('cancion',) if e['type'] == 'song' else ('disco', 'cancion'))]
+    else:
+        return None
+    for que, q, campo in rutas:
+        try:
+            with urllib.request.urlopen(f'{MB_PROXY}/local/{que}?' + urllib.parse.urlencode(q), timeout=4) as r:
+                url = (json.load(r).get('enlaces') or {}).get(campo)
+        except (OSError, ValueError):
+            continue
+        if url:
+            return url[0]
+    return None
+
+
 def find_img(e):
-    """Foto de artista o portada en Deezer."""
+    """Foto de artista o portada: primero las bases propias, luego Deezer."""
+    url = own_img(e)
+    if url:
+        return url
     try:
         if e['type'] == 'artist':
             it = best(deezer('search/artist', q=e['name'], limit=5), e['name'], lambda x: x['name'])
